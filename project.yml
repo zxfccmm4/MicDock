@@ -1,0 +1,50 @@
+name: MicDock
+options:
+  bundleIdPrefix: local.micdock
+  deploymentTarget:
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targets:
+  MicDock:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources/Assets.xcassets
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: zh_CN
+        CFBundleDisplayName: MicDock
+        CFBundleIconName: AppIcon
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSUIElement: true
+        NSHumanReadableCopyright: "Local Build · MicDock"
+        NSMicrophoneUsageDescription: "MicDock 仅在打开菜单栏面板时读取麦克风输入电平，用于在界面中显示实时音量条，不会录制或上传任何音频。"
+        NSBluetoothAlwaysUsageDescription: "MicDock 读取已配对的蓝牙音频设备列表，用于在菜单栏中展示未连接的蓝牙话筒/耳机并提供一键连接与断开。"
+        NSPrincipalClass: NSApplication
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.micdock.app
+        PRODUCT_NAME: MicDock
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ""
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+    dependencies:
+      - sdk: AppKit.framework
+      - sdk: CoreAudio.framework
+      - sdk: AudioToolbox.framework
+      - sdk: AVFoundation.framework
+      - sdk: IOBluetooth.framework
+      - sdk: ServiceManagement.framework

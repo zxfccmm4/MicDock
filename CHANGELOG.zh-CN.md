@@ -1,0 +1,14 @@
+# 更新日志
+
+## 1.0.0 - 2027-01-01
+
+### 新功能
+- 基于纯 **AppKit** 打造的 macOS 26 / 27 **Liquid Glass** 菜单栏话筒切换工具（`NSGlassEffectContainerView`、`NSGlassEffectView`、胶囊 `.glass` 控件，零 SwiftUI、零第三方依赖）。
+- 通过 CoreAudio 实时监听并分类所有输入设备：AirPods、蓝牙耳机 / 条形音箱 / 蓝牙 LE 设备、Type-C / USB 话筒、3.5mm 外接插孔数据源、iPhone / iPad 连续互通麦克风及虚拟音频设备。
+- 接入 CoreAudio 进程 API（`kAudioHardwarePropertyProcessObjectList` / `kAudioProcessPropertyIsRunningInput`）实时展示正在使用话筒的应用，并标注写死非默认设备的「固定设备」徽章。
+- 通过 `IOBluetooth` 读取已配对但未连接的蓝牙音频设备，支持在菜单栏弹窗和设置页一键连接 / 断开。
+- 支持双模式自动切换：**优先级 + 防抢占**（默认推荐）与 **按 App 规则切换**，自带防抖、冷却、手动锁定/解锁与最近 50 条切换日志。
+- 实时 24 段输入电平条（仅在弹窗展开时采集，关闭即停，避免常亮橙色指示灯和锁定 AirPods 通话音质）、输入增益滑块与一键静音（硬件静音优先，不支持时自动回退为保存/归零/恢复音量）。
+- 内置真实全彩实体设备产品图标，支持按型号自动匹配，并在编辑弹窗提供 18 种图标手动切换与自定义别名。
+- 重构三标签设置窗口与居中浮动 Liquid Glass 导航栏：**设备与优先级**（拖拽排序、显示/隐藏开关、重命名/换图标）、**App 规则**（含空状态引导与模式提示）、**常规与日志**（支持 `SMAppService.mainApp` 开机自启）。
+- 新增 GitHub Actions 自动构建脚本与发版工作流，每次代码推送到 `main` 自动打包通用架构（`arm64` + `x86_64`）DMG 并发布 Release。
