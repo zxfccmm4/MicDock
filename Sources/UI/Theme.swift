@@ -25,17 +25,13 @@ enum Theme {
     static func makeGlassCard(
         style: NSGlassEffectView.Style = .regular,
         cornerRadius: CGFloat = cardCornerRadius,
-        tintColor: NSColor? = nil,
-        interactive: Bool = false
+        tintColor: NSColor? = nil
     ) -> NSGlassEffectView {
         let glass = NSGlassEffectView()
         glass.translatesAutoresizingMaskIntoConstraints = false
         glass.style = style
         glass.cornerRadius = cornerRadius
         glass.tintColor = tintColor
-        if #available(macOS 27.0, *) {
-            glass.effectIsInteractive = interactive
-        }
         return glass
     }
 

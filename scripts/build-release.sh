@@ -19,8 +19,16 @@ rm -rf "$DIST_DIR" "$DERIVED_DIR" "$STAGING_DIR"
 mkdir -p "$DIST_DIR" "$STAGING_DIR"
 
 if ! command -v xcodegen >/dev/null 2>&1; then
-  echo "Installing xcodegen via Homebrew..."
-  brew install xcodegen
+  echo "Installing xcodegen from prebuilt release..."
+  XG_TMP="$(mktemp -d)"
+  if curl -fsSL -o "${XG_TMP}/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip" \
+    && unzip -q "${XG_TMP}/xcodegen.zip" -d "${XG_TMP}"; then
+    export PATH="${XG_TMP}/xcodegen/bin:${PATH}"
+    echo "Using prebuilt xcodegen: $(xcodegen --version)"
+  else
+    echo "Prebuilt download failed, falling back to Homebrew..."
+    brew install xcodegen
+  fi
 fi
 
 xcodegen generate
