@@ -7,13 +7,13 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
     private let monitor: AudioMonitor
     private let engine: SwitchingEngine
     private let meter: InputLevelMeter
-    private let onOpenSettings: () -> Void
+    private let onOpenSettings: (String?) -> Void
 
     init(
         monitor: AudioMonitor,
         engine: SwitchingEngine,
         meter: InputLevelMeter,
-        onOpenSettings: @escaping () -> Void
+        onOpenSettings: @escaping (String?) -> Void
     ) {
         self.monitor = monitor
         self.engine = engine
@@ -185,6 +185,10 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
         settingsItem.target = self
         menu.addItem(settingsItem)
 
+        let aboutItem = NSMenuItem(title: "关于 MicDock…", action: #selector(openAboutAction), keyEquivalent: "")
+        aboutItem.target = self
+        menu.addItem(aboutItem)
+
         let quitItem = NSMenuItem(title: "退出 MicDock", action: #selector(quitAction), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
@@ -217,7 +221,11 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
     }
 
     @objc private func openSettingsAction() {
-        onOpenSettings()
+        onOpenSettings(nil)
+    }
+
+    @objc private func openAboutAction() {
+        onOpenSettings("about")
     }
 
     @objc private func quitAction() {

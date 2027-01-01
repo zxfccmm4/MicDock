@@ -28,7 +28,7 @@ macOS 在连接或断开 AirPods、蓝牙耳机/音箱、Type-C 话筒、3.5mm �
 
 - **纯 AppKit，极简轻量** — 仅依赖 `AppKit`、`CoreAudio`、`AudioToolbox`、`AVFoundation`、`IOBluetooth` 与 `ServiceManagement`，无 SwiftUI 套壳、无内核扩展、无虚拟声卡驱动。
 - **macOS 26 / 27 Liquid Glass 设计** — 原生使用 `NSGlassEffectContainerView`、`NSGlassEffectView`、`.glass` 圆形/胶囊控件，以及与红绿灯水平居中的浮动玻璃导航栏。
-- **真实实体产品图标** — 内置 MacBook Pro、Mac Studio、iPhone 16 Pro、iPhone Air、iPad Pro、AirPods 4 / Pro / Max、HomePod、Philips TAB6305 条形音箱、3D 桌面电容麦、3.5mm 镀金音频线等全彩实体图，并支持双击手动换图标。
+- **全新应用图标、菜单栏图标族与真实品牌图标** — 全新定制 **macOS 26 Liquid Glass 磨砂钛金属电容话筒 AppIcon**、重新绘制的 **15 枚统一光学粗细菜单栏模板图标**、真实全彩实体设备产品图，以及「关于」页内与现实一致的 **X、Telegram、Apple 邮件、GitHub、Swift、Apple 与开源协议** 官方图标。
 - **克制的实时电平采集** — 24 段实时电平条**仅在菜单栏弹窗打开时采集、关闭即停**，避免后台常亮橙色麦克风指示灯，也不会把 AirPods 长时间锁在低音质通话模式。
 
 ## 核心功能
@@ -41,7 +41,7 @@ macOS 在连接或断开 AirPods、蓝牙耳机/音箱、Type-C 话筒、3.5mm �
 | **双模式自动切换** | 可在面板顶部随时切换「**优先级 + 防抢占**」（默认，拦截蓝牙重连抢麦）和「**按 App**」（命中应用开始用麦时临时切换，结束回退），自带防抖与冷却时间。 |
 | **手动锁定覆盖** | 点击任意设备立即切换；锁定后自动规则不会打架，支持断开后自动恢复。 |
 | **音量条、增益与静音** | 24 段实时 RMS/Peak 电平条、输入增益滑块（不支持软件增益时自动置灰）与一键静音（优先硬件 `kAudioDevicePropertyMute`，不支持时回退为保存/归零/恢复音量）。 |
-| **设置页与切换日志** | 三标签窗口：拖拽排序 + 别名/图标编辑器、App 规则（含空状态引导与模式提示条）、开机自启（`SMAppService.mainApp`）以及最近 50 条切换原因日志。 |
+| **设置、关于与切换日志** | 四标签居中浮动 Liquid Glass 导航栏：拖拽排序 + 别名/图标编辑器、App 规则（含空状态引导与模式提示条）、常规选项（`SMAppService.mainApp` 开机自启）与最近 50 条切换日志，以及参考 SteveMail 打造的 **关于与开源授权** 页面（含真实 X / Telegram / 邮件 / GitHub 图标、版本与系统信息一键复制、隐私说明、MIT 协议与资源致谢）。 |
 
 ## 边界与已知限制
 
@@ -111,7 +111,8 @@ MicDock/
 │       ├── LevelMeterView.swift        # 24 段胶囊实时电平条
 │       ├── StatusBarController.swift   # NSStatusItem、弹窗与右键快捷菜单
 │       ├── PopoverViewController.swift # Control Center 风格毛玻璃弹窗
-│       └── SettingsWindowController.swift # 居中浮动玻璃标签栏、拖拽排序、规则与日志
+│       ├── SettingsWindowController.swift # 居中浮动玻璃标签栏、拖拽排序、规则与日志
+│       └── AboutViewController.swift   # 作者信息、社交链接、隐私说明与开源许可
 ├── Resources/
 │   ├── Assets.xcassets                 # 真实产品图标、菜单栏模板图与 AppIcon
 │   ├── Info.plist                      # 由 XcodeGen 根据 project.yml 生成

@@ -53,7 +53,7 @@ private final class FloatingTabBarView: NSView {
             btn.action = #selector(handleTap(_:))
             NSLayoutConstraint.activate([
                 btn.heightAnchor.constraint(equalToConstant: 28),
-                btn.widthAnchor.constraint(greaterThanOrEqualToConstant: 96)
+                btn.widthAnchor.constraint(greaterThanOrEqualToConstant: item.title.count <= 2 ? 72 : 84)
             ])
             buttons[item.id] = btn
             stack.addArrangedSubview(btn)
@@ -102,12 +102,14 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
         case devices = "devices"
         case rules = "rules"
         case general = "general"
+        case about = "about"
 
         var title: String {
             switch self {
             case .devices: return "设备与优先级"
             case .rules: return "App 规则"
             case .general: return "常规与日志"
+            case .about: return "关于"
             }
         }
 
@@ -116,6 +118,7 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
             case .devices: return "IconMicOn"
             case .rules: return "IconRules"
             case .general: return "IconSettings"
+            case .about: return "IconInfo"
             }
         }
     }
@@ -129,6 +132,7 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
     private lazy var devicesVC = DevicesSettingsViewController(monitor: monitor)
     private lazy var rulesVC = RulesSettingsViewController(monitor: monitor, engine: engine)
     private lazy var generalVC = GeneralSettingsViewController()
+    private lazy var aboutVC = AboutViewController()
 
     init(monitor: AudioMonitor, engine: SwitchingEngine) {
         self.monitor = monitor
@@ -208,8 +212,11 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
         fatalError("init(coder:) has not been implemented")
     }
 
-    func showAndActivate() {
+    func showAndActivate(tab: String? = nil) {
         BluetoothAudioManager.shared.refreshPairedDevices()
+        if let tab, let t = Tab(rawValue: tab) {
+            switchTab(t)
+        }
         showWindow(nil)
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -226,6 +233,7 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
         case .devices: targetVC = devicesVC
         case .rules: targetVC = rulesVC
         case .general: targetVC = generalVC
+        case .about: targetVC = aboutVC
         }
 
         contentHost.subviews.forEach { $0.removeFromSuperview() }

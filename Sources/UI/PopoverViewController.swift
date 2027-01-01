@@ -205,7 +205,7 @@ final class PopoverViewController: NSViewController {
     private let monitor: AudioMonitor
     private let engine: SwitchingEngine
     private let meter: InputLevelMeter
-    private let onOpenSettings: () -> Void
+    private let onOpenSettings: (String?) -> Void
 
     private var containerView: NSGlassEffectContainerView!
     private var rootStack: NSStackView!
@@ -266,7 +266,7 @@ final class PopoverViewController: NSViewController {
         monitor: AudioMonitor,
         engine: SwitchingEngine,
         meter: InputLevelMeter,
-        onOpenSettings: @escaping () -> Void
+        onOpenSettings: @escaping (String?) -> Void
     ) {
         self.monitor = monitor
         self.engine = engine
@@ -1163,7 +1163,11 @@ final class PopoverViewController: NSViewController {
     }
 
     @objc private func handleOpenSettings() {
-        onOpenSettings()
+        onOpenSettings(nil)
+    }
+
+    @objc private func handleOpenAbout() {
+        onOpenSettings("about")
     }
 
     @objc private func handleOpenMicPrivacy() {
@@ -1181,6 +1185,10 @@ final class PopoverViewController: NSViewController {
         let soundPref = NSMenuItem(title: "打开系统声音设置…", action: #selector(handleOpenSoundSettings), keyEquivalent: "")
         soundPref.target = self
         menu.addItem(soundPref)
+
+        let aboutItem = NSMenuItem(title: "关于 MicDock…", action: #selector(handleOpenAbout), keyEquivalent: "")
+        aboutItem.target = self
+        menu.addItem(aboutItem)
 
         menu.addItem(.separator())
 

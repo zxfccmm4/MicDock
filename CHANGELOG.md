@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 - 2027-01-01
+
+### Features
+- Added a pure AppKit **About & Open Source Licenses** tab (`AboutViewController`) modeled after SteveMail's `AboutView`, with interactive app icon wiggle, one-click version & system diagnostics copy, privacy summary, MIT license & icon credits sheets, and a `Made with love by Steve` footer.
+- Paired every About & Connect row with authentic real-world brand icons (**X**, **Telegram**, **Apple Mail**, **GitHub**, **Swift**, **Apple**, and **Open Source Initiative**).
+- Added quick **About MicDock…** entries to both the popover `•••` menu and the status bar right-click menu.
+- Redesigned the **AppIcon** as a bespoke macOS 26 Liquid Glass & brushed anodized titanium condenser microphone with glowing emerald-cyan waveform arcs and a floating titanium ring.
+- Redesigned all **15 menu bar template icons** (`MenuMic`, `MenuMicMuted`, `MenuAirPods`, `MenuEarbuds`, `MenuHeadphones`, `MenuStudioMic`, `MenuUSBC`, `MenuJack35`, `MenuMacBook`, `MenuDesktopMac`, `MenuIPhonePro`, `MenuSoundbar`, `MenuBluetooth`, `MenuBluetoothSpeaker`, `MenuVirtual`) with unified optical weight and crisp light/dark menu bar legibility.
+
 ## 1.0.0 - 2027-01-01
 
 ### Features

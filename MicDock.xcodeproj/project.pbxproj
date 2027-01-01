@@ -24,6 +24,7 @@
 		B428A233B14258D21A0BE434 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0D3E2CC411C377B2119E1C54 /* ServiceManagement.framework */; };
 		B60DD2C2C01BAB9871E045CC /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A35F34EF7787E11BE0C384D /* AVFoundation.framework */; };
 		BFDBA8294C50AABE1FD2C105 /* AudioDeviceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A452885C1206E520542DB80 /* AudioDeviceController.swift */; };
+		CDC97B89EBB4C8BEBFD17F4A /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FED7B4F9C14DB1952A5EC3E /* AboutViewController.swift */; };
 		D06880BC693293757BC49057 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 02B2F9F9A1B49E5388304CA4 /* CoreAudio.framework */; };
 		D7F4B19638C69CAEB30DECE6 /* IOBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D4F7BD1737930241F6C34870 /* IOBluetooth.framework */; };
 		EA4D58ECFDCD3905741EE712 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418483720E6CA07C86B2B355 /* SettingsWindowController.swift */; };
@@ -44,6 +45,7 @@
 		427B14C10DB373427BF68F6D /* SwitchingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchingEngine.swift; sourceTree = "<group>"; };
 		612A46875072131D615EAB32 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		6A452885C1206E520542DB80 /* AudioDeviceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDeviceController.swift; sourceTree = "<group>"; };
+		6FED7B4F9C14DB1952A5EC3E /* AboutViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutViewController.swift; sourceTree = "<group>"; };
 		7C8C3FE84CF8E13E7C75C253 /* BluetoothAudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothAudioManager.swift; sourceTree = "<group>"; };
 		80F99BED9F09025009746070 /* MicDock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MicDock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		89DD445B04C761A9FF3C8E03 /* InputLevelMeter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputLevelMeter.swift; sourceTree = "<group>"; };
@@ -129,6 +131,7 @@
 		ADD09B0C16288C07E6030587 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				6FED7B4F9C14DB1952A5EC3E /* AboutViewController.swift */,
 				3BC52DC333AC98BAE226F2A8 /* DeviceIconResolver.swift */,
 				BC9E4197334D74F5B74FECEF /* LevelMeterView.swift */,
 				F48170485A7EFD4A950B61F3 /* PopoverViewController.swift */,
@@ -238,6 +241,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CDC97B89EBB4C8BEBFD17F4A /* AboutViewController.swift in Sources */,
 				9B0CB07E6D3CD7611DFED366 /* AppDelegate.swift in Sources */,
 				BFDBA8294C50AABE1FD2C105 /* AudioDeviceController.swift in Sources */,
 				10EC9E94C8FB5630D914E373 /* AudioMonitor.swift in Sources */,
@@ -272,7 +276,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = local.micdock.app;
 				PRODUCT_NAME = MicDock;
 				SDKROOT = macosx;
@@ -419,7 +423,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = local.micdock.app;
 				PRODUCT_NAME = MicDock;
 				SDKROOT = macosx;

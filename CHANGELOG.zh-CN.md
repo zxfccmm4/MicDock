@@ -1,5 +1,14 @@
 # 更新日志
 
+## 1.1.0 - 2027-01-01
+
+### 新功能
+- 新增纯 AppKit 版 **关于与开源授权** 标签页（`AboutViewController`，参考 `SteveMail` `AboutView` 结构）：支持点击图标弹性晃动彩蛋、一键复制版本号与系统诊断信息、隐私与权限说明弹窗、MIT 协议与图标致谢阅读弹窗，以及 `Made with love by Steve` 页脚彩蛋。
+- 为「关于」与「联系与反馈」页面的每一行搭配真实官方品牌图标（**X**、**Telegram**、**Apple 邮件**、**GitHub**、**Swift**、**Apple** 与 **Open Source Initiative**）。
+- 在菜单栏弹窗 `•••` 菜单与右键快捷菜单新增「关于 MicDock…」快捷入口。
+- 全新设计 **AppIcon**：macOS 26 Liquid Glass 磨砂玻璃与拉丝钛金属电容话筒，搭配翠青色声波弧光与悬浮钛金属底座环。
+- 重新绘制全部 **15 枚菜单栏模板图标**（统一光学粗细与留白比例，优化浅/深色菜单栏清晰度，包含带缺口静音斜杠、AirPods 4、AirPods Pro、头戴耳机、桌面麦、USB-C、45° 3.5mm 插头、带刘海 MacBook、灵动岛 iPhone、Soundbar 条形音箱、蓝牙、音箱与波形）。
+
 ## 1.0.0 - 2027-01-01
 
 ### 新功能

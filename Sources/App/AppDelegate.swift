@@ -26,8 +26,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             monitor: monitor,
             engine: engine,
             meter: meter
-        ) { [weak self] in
-            self?.openSettings()
+        ) { [weak self] tab in
+            self?.openSettings(tab: tab)
         }
     }
 
@@ -36,11 +36,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         monitor?.stop()
     }
 
-    private func openSettings() {
+    private func openSettings(tab: String? = nil) {
         statusBarController?.closePopover()
         if settingsWindowController == nil {
             settingsWindowController = SettingsWindowController(monitor: monitor, engine: engine)
         }
-        settingsWindowController?.showAndActivate()
+        settingsWindowController?.showAndActivate(tab: tab)
     }
 }
