@@ -4,99 +4,6 @@ import UniformTypeIdentifiers
 
 private let dragEndpointPasteboardType = NSPasteboard.PasteboardType("local.micdock.endpoint-row")
 
-/// Floating centered macOS 26 Liquid Glass tab bar aligned directly with the window traffic lights.
-private final class FloatingTabBarView: NSView {
-    struct Item {
-        let id: String
-        let title: String
-        let iconName: String
-    }
-
-    var onSelect: ((String) -> Void)?
-    private var buttons: [String: NSButton] = [:]
-    private(set) var selectedID: String
-
-    init(items: [Item], selectedID: String) {
-        self.selectedID = selectedID
-        super.init(frame: .zero)
-        translatesAutoresizingMaskIntoConstraints = false
-
-        let glass = Theme.makeGlassCard(style: .regular, cornerRadius: 17)
-        let inner = NSView()
-        Theme.embed(inner, in: glass)
-        addSubview(glass)
-
-        let stack = NSStackView()
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.orientation = .horizontal
-        stack.alignment = .centerY
-        stack.spacing = 4
-        inner.addSubview(stack)
-
-        for item in items {
-            let btn = NSButton()
-            btn.translatesAutoresizingMaskIntoConstraints = false
-            btn.bezelStyle = .glass
-            btn.borderShape = .capsule
-            btn.isBordered = true
-            btn.title = item.title
-            let img = NSImage(named: item.iconName)
-            img?.isTemplate = true
-            img?.size = NSSize(width: 14, height: 14)
-            btn.image = img
-            btn.imagePosition = .imageLeading
-            btn.imageHugsTitle = true
-            btn.font = .systemFont(ofSize: 12, weight: .medium)
-            btn.controlSize = .regular
-            btn.identifier = NSUserInterfaceItemIdentifier(item.id)
-            btn.target = self
-            btn.action = #selector(handleTap(_:))
-            NSLayoutConstraint.activate([
-                btn.heightAnchor.constraint(equalToConstant: 28),
-                btn.widthAnchor.constraint(greaterThanOrEqualToConstant: item.title.count <= 2 ? 72 : 84)
-            ])
-            buttons[item.id] = btn
-            stack.addArrangedSubview(btn)
-        }
-
-        NSLayoutConstraint.activate([
-            glass.leadingAnchor.constraint(equalTo: leadingAnchor),
-            glass.trailingAnchor.constraint(equalTo: trailingAnchor),
-            glass.topAnchor.constraint(equalTo: topAnchor),
-            glass.bottomAnchor.constraint(equalTo: bottomAnchor),
-            glass.heightAnchor.constraint(equalToConstant: 36),
-
-            stack.leadingAnchor.constraint(equalTo: inner.leadingAnchor, constant: 4),
-            stack.trailingAnchor.constraint(equalTo: inner.trailingAnchor, constant: -4),
-            stack.topAnchor.constraint(equalTo: inner.topAnchor, constant: 4),
-            stack.bottomAnchor.constraint(equalTo: inner.bottomAnchor, constant: -4)
-        ])
-
-        updateSelection(selectedID)
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
-    func updateSelection(_ id: String) {
-        selectedID = id
-        for (key, btn) in buttons {
-            let isActive = (key == id)
-            btn.isBordered = isActive
-            btn.bezelColor = isActive ? .controlAccentColor : nil
-            btn.contentTintColor = isActive ? .white : .secondaryLabelColor
-            btn.font = .systemFont(ofSize: 12, weight: isActive ? .semibold : .medium)
-        }
-    }
-
-    @objc private func handleTap(_ sender: NSButton) {
-        guard let id = sender.identifier?.rawValue else { return }
-        updateSelection(id)
-        onSelect?(id)
-    }
-}
-
 final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
     private enum Tab: String, CaseIterable {
         case devices = "devices"
@@ -126,7 +33,7 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
     private let monitor: AudioMonitor
     private let engine: SwitchingEngine
 
-    private var tabBar: FloatingTabBarView!
+    private var tabControl: NSSegmentedControl!
     private let contentHost = NSView()
 
     private lazy var devicesVC = DevicesSettingsViewController(monitor: monitor)
@@ -155,36 +62,55 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
 
         super.init(window: window)
 
-        let rootGlass = Theme.makeGlassCard(style: .regular, cornerRadius: 0)
-        let rootInner = NSView()
-        Theme.embed(rootInner, in: rootGlass)
-        window.contentView = rootGlass
+        // Native macOS 26 System Settings backdrop (avoid stacking NSGlassEffectView inside NSGlassEffectView)
+        let bgView = NSVisualEffectView()
+        bgView.material = .underWindowBackground
+        bgView.blendingMode = .behindWindow
+        bgView.state = .active
+        window.contentView = bgView
 
-        let tabItems = Tab.allCases.map { FloatingTabBarView.Item(id: $0.rawValue, title: $0.title, iconName: $0.iconName) }
-        tabBar = FloatingTabBarView(items: tabItems, selectedID: Tab.devices.rawValue)
-        tabBar.onSelect = { [weak self] id in
-            guard let tab = Tab(rawValue: id) else { return }
-            self?.switchTab(tab)
+        // 100% native macOS 26 AppKit NSSegmentedControl (capsule borderShape, system Liquid Glass lens)
+        let tabs = Tab.allCases
+        tabControl = NSSegmentedControl(
+            labels: tabs.map(\.title),
+            trackingMode: .selectOne,
+            target: self,
+            action: #selector(handleTabSegmentChanged(_:))
+        )
+        tabControl.controlSize = .large
+        tabControl.segmentStyle = .automatic
+        tabControl.borderShape = .capsule
+        tabControl.segmentDistribution = .fit
+        tabControl.selectedSegmentBezelColor = nil
+        for (idx, tab) in tabs.enumerated() {
+            let label = tab.title
+            tabControl.setLabel(label, forSegment: idx)
+            if let img = NSImage(named: tab.iconName) {
+                img.isTemplate = true
+                img.size = NSSize(width: 14, height: 14)
+                tabControl.setImage(img, forSegment: idx)
+                tabControl.setImageScaling(.scaleProportionallyDown, forSegment: idx)
+            }
         }
+        tabControl.selectedSegment = 0
+        tabControl.sizeToFit()
 
-        // Empty unified toolbar anchors macOS 26/27 traffic lights at exact concentric (19, 19) position
-        // and hosts the floating pill tab bar via centeredItemIdentifiers for 100% reliable hit-testing.
-        let toolbar = NSToolbar(identifier: "local.micdock.settings.toolbar.v2")
+        let toolbar = NSToolbar(identifier: "local.micdock.settings.toolbar.v3")
         toolbar.delegate = self
         toolbar.allowsUserCustomization = false
         toolbar.displayMode = .iconOnly
-        toolbar.centeredItemIdentifiers = [.init("floatingTabs")]
+        toolbar.centeredItemIdentifiers = [.init("nativeTabs")]
         window.toolbar = toolbar
 
         contentHost.translatesAutoresizingMaskIntoConstraints = false
-        rootInner.addSubview(contentHost)
+        bgView.addSubview(contentHost)
 
-        let topAnchor: NSLayoutYAxisAnchor = (window.contentLayoutGuide as? NSLayoutGuide)?.topAnchor ?? rootInner.topAnchor
+        let topAnchor: NSLayoutYAxisAnchor = (window.contentLayoutGuide as? NSLayoutGuide)?.topAnchor ?? bgView.topAnchor
         NSLayoutConstraint.activate([
-            contentHost.leadingAnchor.constraint(equalTo: rootInner.leadingAnchor),
-            contentHost.trailingAnchor.constraint(equalTo: rootInner.trailingAnchor),
+            contentHost.leadingAnchor.constraint(equalTo: bgView.leadingAnchor),
+            contentHost.trailingAnchor.constraint(equalTo: bgView.trailingAnchor),
             contentHost.topAnchor.constraint(equalTo: topAnchor),
-            contentHost.bottomAnchor.constraint(equalTo: rootInner.bottomAnchor)
+            contentHost.bottomAnchor.constraint(equalTo: bgView.bottomAnchor)
         ])
 
         switchTab(.devices)
@@ -193,19 +119,25 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
     // MARK: - NSToolbarDelegate
 
     func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-        [.init("floatingTabs")]
+        [.init("nativeTabs")]
     }
 
     func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-        [.init("floatingTabs")]
+        [.init("nativeTabs")]
     }
 
     func toolbar(_ toolbar: NSToolbar, itemForItemIdentifier itemIdentifier: NSToolbarItem.Identifier, willBeInsertedIntoToolbar flag: Bool) -> NSToolbarItem? {
-        guard itemIdentifier.rawValue == "floatingTabs" else { return nil }
+        guard itemIdentifier.rawValue == "nativeTabs" else { return nil }
         let item = NSToolbarItem(itemIdentifier: itemIdentifier)
-        item.view = tabBar
+        item.view = tabControl
         item.isBordered = false
         return item
+    }
+
+    @objc private func handleTabSegmentChanged(_ sender: NSSegmentedControl) {
+        let idx = sender.selectedSegment
+        guard idx >= 0, idx < Tab.allCases.count else { return }
+        switchTab(Tab.allCases[idx])
     }
 
     required init?(coder: NSCoder) {
@@ -226,7 +158,9 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
     }
 
     private func switchTab(_ tab: Tab) {
-        tabBar.updateSelection(tab.rawValue)
+        if let idx = Tab.allCases.firstIndex(of: tab) {
+            tabControl.selectedSegment = idx
+        }
 
         let targetVC: NSViewController
         switch tab {
@@ -522,7 +456,7 @@ private final class DevicesSettingsViewController: NSViewController, NSTableView
         countLabel.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium)
         countLabel.textColor = .secondaryLabelColor
 
-        let card = Theme.makeGlassCard(style: .regular, cornerRadius: 16)
+        let card = Theme.makeSettingsCard(cornerRadius: 14)
         let cardContent = NSView()
         Theme.embed(cardContent, in: card)
 
@@ -969,7 +903,7 @@ private final class RulesSettingsViewController: NSViewController, NSTableViewDa
             subtitle: "在「按 App」模式下，命中应用开始用麦时自动切换到指定设备，结束后回退到优先级列表。"
         )
 
-        let modeBanner = Theme.makeGlassCard(style: .clear, cornerRadius: 12)
+        let modeBanner = Theme.makeSettingsCard(cornerRadius: 12)
         let bannerContent = NSView()
         Theme.embed(bannerContent, in: modeBanner)
 
@@ -990,7 +924,7 @@ private final class RulesSettingsViewController: NSViewController, NSTableViewDa
             switchModeBtn.centerYAnchor.constraint(equalTo: bannerContent.centerYAnchor)
         ])
 
-        let card = Theme.makeGlassCard(style: .regular, cornerRadius: 16)
+        let card = Theme.makeSettingsCard(cornerRadius: 14)
         let cardContent = NSView()
         Theme.embed(cardContent, in: card)
 
@@ -1320,7 +1254,7 @@ private final class GeneralSettingsViewController: NSViewController, NSTableView
         let root = NSView()
         self.view = root
 
-        let optionsCard = Theme.makeGlassCard(style: .regular, cornerRadius: 16)
+        let optionsCard = Theme.makeSettingsCard(cornerRadius: 14)
         let optContent = NSView()
         Theme.embed(optContent, in: optionsCard)
 
@@ -1400,7 +1334,7 @@ private final class GeneralSettingsViewController: NSViewController, NSTableView
         let logHeader = Theme.makeSectionHeader("切换日志（最近 50 条）")
         clearBtn = Theme.makeCapsuleGlassButton(title: "清空日志", target: self, action: #selector(handleClearLogs))
 
-        let logCard = Theme.makeGlassCard(style: .regular, cornerRadius: 16)
+        let logCard = Theme.makeSettingsCard(cornerRadius: 14)
         let logContent = NSView()
         Theme.embed(logContent, in: logCard)
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 - 2027-01-01
+
+### Features
+- Switched both the Settings toolbar tab picker and the menu bar popover mode picker to **100% native macOS 26 AppKit `NSSegmentedControl`** (`borderShape = .capsule`, `segmentStyle = .automatic`, system Liquid Glass lens).
+- Redesigned the **AppIcon** with a minimalist Cupertino-inspired frosted silver-white glass microphone capsule and electric-cyan/emerald live indicator bar over deep graphite-slate glass.
+
+### Fixes
+- Replaced nested `NSGlassEffectView` cards in Settings and `AboutViewController` with native macOS 26 System Settings grouped surface cards (`SettingsSurfaceCardView`) over `.underWindowBackground`, eliminating nested row bevel artifacts and invisible picker text.
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

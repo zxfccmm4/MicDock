@@ -35,6 +35,12 @@ enum Theme {
         return glass
     }
 
+    /// Native macOS 26 System Settings grouped surface card (clean tonal fill + hairline border,
+    /// zero glass-on-glass bevel artifacts around rows or dividers).
+    static func makeSettingsCard(cornerRadius: CGFloat = 14) -> NSView {
+        SettingsSurfaceCardView(cornerRadius: cornerRadius)
+    }
+
     static func makeGlassButton(
         imageName: String,
         tooltip: String,
@@ -174,15 +180,19 @@ enum Theme {
         return label
     }
 
-    /// Pins a content view strictly inside its NSGlassEffectView parent so card width never collapses.
-    static func embed(_ content: NSView, in card: NSGlassEffectView) {
+    /// Pins a content view strictly inside an NSGlassEffectView or plain NSView card so width never collapses.
+    static func embed(_ content: NSView, in container: NSView) {
         content.translatesAutoresizingMaskIntoConstraints = false
-        card.contentView = content
+        if let glass = container as? NSGlassEffectView {
+            glass.contentView = content
+        } else {
+            container.addSubview(content)
+        }
         NSLayoutConstraint.activate([
-            content.leadingAnchor.constraint(equalTo: card.leadingAnchor),
-            content.trailingAnchor.constraint(equalTo: card.trailingAnchor),
-            content.topAnchor.constraint(equalTo: card.topAnchor),
-            content.bottomAnchor.constraint(equalTo: card.bottomAnchor)
+            content.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            content.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            content.topAnchor.constraint(equalTo: container.topAnchor),
+            content.bottomAnchor.constraint(equalTo: container.bottomAnchor)
         ])
     }
 }
@@ -200,4 +210,42 @@ extension NSColor {
 /// Flipped NSView container so Auto Layout + NSScrollView document views align neatly at top.
 final class FlippedView: NSView {
     override var isFlipped: Bool { true }
+}
+
+final class SettingsSurfaceCardView: NSView {
+    private let cornerRadius: CGFloat
+
+    init(cornerRadius: CGFloat = 14) {
+        self.cornerRadius = cornerRadius
+        super.init(frame: .zero)
+        translatesAutoresizingMaskIntoConstraints = false
+        wantsLayer = true
+        layer?.cornerRadius = cornerRadius
+        layer?.cornerCurve = .continuous
+        layer?.borderWidth = 0.6
+        updateAppearance()
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        updateAppearance()
+    }
+
+    private func updateAppearance() {
+        let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        layer?.backgroundColor = (
+            isDark
+                ? NSColor(calibratedWhite: 1.0, alpha: 0.055)
+                : NSColor(calibratedWhite: 1.0, alpha: 0.72)
+        ).cgColor
+        layer?.borderColor = (
+            isDark
+                ? NSColor(calibratedWhite: 1.0, alpha: 0.10)
+                : NSColor(calibratedWhite: 0.0, alpha: 0.08)
+        ).cgColor
+    }
 }

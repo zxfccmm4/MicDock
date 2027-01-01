@@ -85,10 +85,17 @@ private final class InteractiveAboutRowView: NSView {
         self.item = item
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
-        wantsLayer = true
-        layer?.cornerRadius = 10
-        layer?.cornerCurve = .continuous
+        // Do NOT set wantsLayer=true + cornerRadius inside NSGlassEffectView.contentView:
+        // macOS 26/27 draws unintended nested glass bevels around layer-backed rounded subviews.
         buildUI()
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+        guard isInteractive && isHovered else { return }
+        let path = NSBezierPath(roundedRect: bounds.insetBy(dx: 4, dy: 2), xRadius: 10, yRadius: 10)
+        NSColor.labelColor.withAlphaComponent(0.06).setFill()
+        path.fill()
     }
 
     required init?(coder: NSCoder) {
@@ -185,9 +192,7 @@ private final class InteractiveAboutRowView: NSView {
 
     private func updateBackground() {
         guard isInteractive else { return }
-        layer?.backgroundColor = isHovered
-            ? NSColor.labelColor.withAlphaComponent(0.07).cgColor
-            : NSColor.clear.cgColor
+        needsDisplay = true
     }
 
     override func updateTrackingAreas() {
@@ -293,7 +298,7 @@ private final class AboutDocumentSheetController: NSWindowController {
         let root = NSView(frame: panel.contentRect(forFrameRect: panel.frame))
         panel.contentView = root
 
-        let card = Theme.makeGlassCard(style: .regular, cornerRadius: 14)
+        let card = Theme.makeSettingsCard(cornerRadius: 14)
         let cardInner = NSView()
         Theme.embed(cardInner, in: card)
 
@@ -627,7 +632,7 @@ final class AboutViewController: NSViewController {
     }
 
     private func buildOverviewCard() -> NSView {
-        let card = Theme.makeGlassCard(style: .regular, cornerRadius: 16)
+        let card = Theme.makeSettingsCard(cornerRadius: 14)
         let inner = NSView()
         Theme.embed(inner, in: card)
 
@@ -673,7 +678,7 @@ final class AboutViewController: NSViewController {
     }
 
     private func buildGroupedCard(rows: [AboutRowItem], captureDiagRow: Bool = false) -> NSView {
-        let card = Theme.makeGlassCard(style: .regular, cornerRadius: 16)
+        let card = Theme.makeSettingsCard(cornerRadius: 14)
         let inner = NSView()
         Theme.embed(inner, in: card)
 

@@ -3,7 +3,7 @@
 All UI, device, brand, and app icon assets in `MicDock` are listed below:
 
 ## Bespoke App Icon & Menu Bar Icon Family
-- **`AppIcon.appiconset`** — Custom macOS 26 Liquid Glass & brushed anodized titanium condenser microphone icon masked to Apple's macOS squircle specification.
+- **`AppIcon.appiconset`** — Minimalist graphite-slate macOS 26 Liquid Glass microphone capsule with electric-cyan/emerald live indicator bar, masked to Apple's macOS squircle specification.
 - **`Menu*.imageset` (15 icons)** — Unified 18×18pt optical-weight template vector family crafted specifically for macOS light/dark menu bars (`MenuMic`, `MenuMicMuted`, `MenuAirPods`, `MenuEarbuds`, `MenuHeadphones`, `MenuStudioMic`, `MenuUSBC`, `MenuJack35`, `MenuMacBook`, `MenuDesktopMac`, `MenuIPhonePro`, `MenuSoundbar`, `MenuBluetooth`, `MenuBluetoothSpeaker`, `MenuVirtual`).
 
 ## Full-Color Physical Device Product Renders (`Real*.imageset`)

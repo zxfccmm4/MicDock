@@ -1,5 +1,14 @@
 # 更新日志
 
+## 1.2.0 - 2027-01-01
+
+### 新功能
+- 设置窗口顶部标签栏与菜单栏弹窗模式切换栏全部回归 **100% 原生 macOS 26 AppKit `NSSegmentedControl`**（`borderShape = .capsule`、`segmentStyle = .automatic`、系统原生 Liquid Glass 滑块）。
+- 全新设计极简 **AppIcon**：深石墨色玻璃底托搭配磨砂银白电容话筒胶囊与单一翠青色实时指示竖条，小尺寸与大图下均清晰辨识。
+
+### 修复
+- 移除设置窗口与 `AboutViewController` 中的玻璃叠玻璃嵌套（改用原生 `.underWindowBackground` 窗口底材 + `SettingsSurfaceCardView` 分组卡片），彻底消除卡片内多余圆角边框与 Picker 文字被玻璃层遮挡的问题。
+
 ## 1.1.0 - 2027-01-01
 
 ### 新功能
