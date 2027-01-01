@@ -77,11 +77,8 @@ final class SettingsWindowController: NSWindowController, NSToolbarDelegate {
             target: self,
             action: #selector(handleTabSegmentChanged(_:))
         )
-        tabControl.controlSize = .large
-        tabControl.segmentStyle = .automatic
-        tabControl.borderShape = .capsule
+        Theme.applyTabPickerStyle(to: tabControl, size: .large, inToolbar: true)
         tabControl.segmentDistribution = .fit
-        tabControl.selectedSegmentBezelColor = nil
         for (idx, tab) in tabs.enumerated() {
             let label = tab.title
             tabControl.setLabel(label, forSegment: idx)

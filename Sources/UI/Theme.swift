@@ -41,6 +41,28 @@ enum Theme {
         SettingsSurfaceCardView(cornerRadius: cornerRadius)
     }
 
+    /// Configures an NSSegmentedControl to render the native macOS 26/27 frosted Liquid Glass
+    /// capsule tab picker style consistently inside both NSToolbar and popover/window content.
+    /// Applies macOS 27's `role = .tabs` dynamically so builds stay compatible with Xcode 26 SDK.
+    static func applyTabPickerStyle(
+        to control: NSSegmentedControl,
+        size: NSControl.ControlSize = .large,
+        inToolbar: Bool = false
+    ) {
+        control.controlSize = size
+        control.segmentStyle = .automatic
+        control.borderShape = .capsule
+        control.selectedSegmentBezelColor = nil
+
+        let setRoleSelector = NSSelectorFromString("setRole:")
+        if control.responds(to: setRoleSelector) {
+            // NSSegmentedControl.Role.tabs == 1
+            control.setValue(1, forKey: "role")
+        } else if !inToolbar {
+            control.selectedSegmentBezelColor = .controlColor
+        }
+    }
+
     static func makeGlassButton(
         imageName: String,
         tooltip: String,

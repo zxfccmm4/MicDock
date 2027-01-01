@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 - 2027-01-01
+
+### Fixes
+- Unified the menu bar popover mode picker (`Priority | Per-App`) with the Settings toolbar tab picker via `Theme.applyTabPickerStyle`, rendering the same native frosted **Liquid Glass** capsule pill (`.large` control size, dynamic macOS 27 `role = .tabs` with Xcode 26 SDK compatibility and neutral macOS 26 fallback instead of solid opaque accent blue).
+
 ## 1.2.0 - 2027-01-01
 
 ### Features

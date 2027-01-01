@@ -630,11 +630,8 @@ final class PopoverViewController: NSViewController {
             action: #selector(handleModeChanged(_:))
         )
         modeSegment.translatesAutoresizingMaskIntoConstraints = false
-        modeSegment.controlSize = .regular
-        modeSegment.segmentStyle = .automatic
-        modeSegment.borderShape = .capsule
+        Theme.applyTabPickerStyle(to: modeSegment, size: .large, inToolbar: false)
         modeSegment.segmentDistribution = .fillEqually
-        modeSegment.selectedSegmentBezelColor = nil
 
         statusLabel = NSTextField(labelWithString: "自动管理中")
         statusLabel.translatesAutoresizingMaskIntoConstraints = false
